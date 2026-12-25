@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delil Jeans - Ödeme Bilgileri</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#1c140d; display:flex; justify-content:center; font-family:sans-serif; }
+  .sayfa { position:relative; width:100%; max-width:600px; }
+  .sayfa img { display:block; width:100%; height:auto; }
+  .kopyala { position:absolute; border:0; background:transparent; border-radius:12px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .sayfa { container-type:inline-size; align-self:flex-start; }
+  .kopyala { font:600 2.55cqw Roboto,Arial,sans-serif; color:#4a2c0a; white-space:nowrap; }
+  #buyuk { font-size:3.6cqw; font-weight:700; }
+  .kopyala.tamam, .kopyala.hata { background:linear-gradient(160deg,#e2b260,#f0cc7c 40%,#cf9745); box-shadow:inset 0 0 0 1px #f6d994; }
+  /* ekranin tamamini doldur */
+  body { min-height:100vh; min-height:100dvh; align-items:center; overflow-x:hidden; }
+  body::before { content:""; position:fixed; inset:-40px; z-index:-1; background:url("arkaplan.jpg") center/cover; filter:blur(18px) brightness(.55); }
+  html { background:#1c140d; }
+  body { background:transparent; }
+  .sayfa { align-self:center; flex:none; width:min(100%, 600px, calc(100vh * 1449 / 2576)); width:min(100%, 600px, calc(100dvh * 1449 / 2576)); }
+  .sayfa img { -webkit-mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent); mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent); }
+</style>
+</head>
+<body>
+  <main class="sayfa">
+    <img src="arkaplan.jpg" alt="Delil Jeans ödeme bilgileri. Alıcı: MURAT APUHAN. IBAN: TR310001002648132707595002">
+    <button class="kopyala" style="left:68.185%;top:41.460%;width:18.496%;height:3.106%" data-metin="DELİL JEANS TEKSTİL" data-mesaj="Alıcı adı kopyalandı" aria-label="Alıcı adını kopyala" data-yazi="✓ Kopyalandı" id="ad"></button>
+    <button class="kopyala" style="left:68.185%;top:52.135%;width:18.496%;height:3.106%" data-metin="TR560001200000012345678901" data-mesaj="IBAN kopyalandı" aria-label="IBAN kopyala" data-yazi="✓ Kopyalandı" id="iban"></button>
+    <button class="kopyala" style="left:27.467%;top:66.925%;width:45.135%;height:5.823%" data-metin="TR560001200000012345678901" data-mesaj="IBAN kopyalandı" aria-label="IBAN kopyala" data-yazi="✓ IBAN KOPYALANDI" id="buyuk"></button>
+  </main>
+<script>
+  function yedekKopyala(metin) {
+    var t = document.createElement("textarea");
+    t.value = metin;
+    document.body.appendChild(t);
+    t.select();
+    var tamam = document.execCommand("copy");
+    t.remove();
+    return tamam;
+  }
+  function goster(b, yazi, sinif) {
+    clearTimeout(b.zaman);
+    b.textContent = yazi;
+    b.className = "kopyala " + sinif;
+    b.zaman = setTimeout(function () {
+      b.textContent = "";
+      b.className = "kopyala";
+    }, 2000);
+  }
+  document.querySelectorAll(".kopyala").forEach(function (b) {
+    b.setAttribute("aria-live", "polite");
+    b.addEventListener("click", function () {
+      var metin = b.dataset.metin;
+      function oldu() { goster(b, b.dataset.yazi, "tamam"); }
+      function yedek() {
+        if (yedekKopyala(metin)) oldu();
+        else goster(b, "Kopyalanamadı", "hata");
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(metin).then(oldu, yedek);
+      else yedek();
+    });
+  });
+</script>
+</body>
+</html>
