@@ -1,67 +1,282 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delil Jeans - Ödeme Bilgileri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DELİL JEANS</title>
+
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#1c140d; display:flex; justify-content:center; font-family:sans-serif; }
-  .sayfa { position:relative; width:100%; max-width:600px; }
-  .sayfa img { display:block; width:100%; height:auto; }
-  .kopyala { position:absolute; border:0; background:transparent; border-radius:12px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .sayfa { container-type:inline-size; align-self:flex-start; }
-  .kopyala { font:600 2.55cqw Roboto,Arial,sans-serif; color:#4a2c0a; white-space:nowrap; }
-  #buyuk { font-size:3.6cqw; font-weight:700; }
-  .kopyala.tamam, .kopyala.hata { background:linear-gradient(160deg,#e2b260,#f0cc7c 40%,#cf9745); box-shadow:inset 0 0 0 1px #f6d994; }
-  /* ekranin tamamini doldur */
-  body { min-height:100vh; min-height:100dvh; align-items:center; overflow-x:hidden; }
-  body::before { content:""; position:fixed; inset:-40px; z-index:-1; background:url("arkaplan.jpg") center/cover; filter:blur(18px) brightness(.55); }
-  html { background:#1c140d; }
-  body { background:transparent; }
-  .sayfa { align-self:center; flex:none; width:min(100%, 600px, calc(100vh * 1449 / 2576)); width:min(100%, 600px, calc(100dvh * 1449 / 2576)); }
-  .sayfa img { -webkit-mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent); mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent); }
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #17120d;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.screen {
+  width: 100%;
+  max-width: 576px;
+  height: 100vh;
+  min-height: 650px;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.25)),
+    url("magaza.webp") center / 100% 100% no-repeat;
+}
+
+/* Eski ödeme başlığını kapat */
+.heading-cover {
+  position: absolute;
+  top: 21%;
+  left: 0;
+  width: 100%;
+  height: 9%;
+  background: rgba(35, 25, 15, .97);
+}
+
+/* Eski alt butonu ve açıklamayı kapat */
+.button-cover {
+  position: absolute;
+  top: 66%;
+  width: 100%;
+  height: 14%;
+  background: rgba(35, 25, 15, .88);
+}
+
+.footer-cover {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 10%;
+  background: #21170e;
+}
+
+/* Ödeme kartı */
+.payment-card {
+  position: absolute;
+  top: 37%;
+  left: 6%;
+  width: 88%;
+  padding: 27px 22px;
+  border: 1px solid #d8ad58;
+  border-radius: 17px;
+  background: rgba(18, 20, 22, .94);
+  box-shadow: 0 10px 35px #0009;
+  outline: 1px dashed #b9934d;
+  outline-offset: -9px;
+}
+
+.field {
+  margin-bottom: 23px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+  border-top: 1px dashed #9b7940;
+  padding-top: 20px;
+}
+
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.label {
+  color: #d8b777;
+  font-size: 16px;
+}
+
+.value {
+  font-size: clamp(14px, 4vw, 20px);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid #f5d48c;
+  background: linear-gradient(#f4d17e, #bd8534);
+  color: #211609;
+  font-weight: bold;
+  box-shadow: 0 4px 12px #0007;
+}
+
+.copy-small {
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.copy-main {
+  position: absolute;
+  top: 68%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48%;
+  padding: 17px 8px;
+  border-radius: 14px;
+  font-size: clamp(14px, 4vw, 20px);
+  white-space: nowrap;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.copy-main:active {
+  transform: translateX(-50%) scale(.97);
+}
+
+.done {
+  background: linear-gradient(#d8e7c2, #8fae69) !important;
+  border-color: #d8e7c2 !important;
+}
+
+.toast {
+  position: absolute;
+  top: 77%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #12651d;
+  color: white;
+  border: 1px solid #8bdf6a;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-weight: bold;
+  display: none;
+  white-space: nowrap;
+  box-shadow: 0 0 18px #48e34c88;
+}
+
+.toast.show {
+  display: block;
+}
+
+@media(max-width: 380px) {
+  .payment-card {
+    padding: 23px 16px;
+  }
+
+  .copy-small {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .label {
+    font-size: 14px;
+  }
+
+  .copy-main {
+    width: 55%;
+  }
+}
 </style>
 </head>
+
 <body>
-  <main class="sayfa">
-    <img src="arkaplan.jpg" alt="Delil Jeans ödeme bilgileri. Alıcı: MURAT APUHAN. IBAN: TR310001002648132707595002">
-    <button class="kopyala" style="left:68.185%;top:41.460%;width:18.496%;height:3.106%" data-metin="DELİL JEANS TEKSTİL" data-mesaj="Alıcı adı kopyalandı" aria-label="Alıcı adını kopyala" data-yazi="✓ Kopyalandı" id="ad"></button>
-    <button class="kopyala" style="left:68.185%;top:52.135%;width:18.496%;height:3.106%" data-metin="TR560001200000012345678901" data-mesaj="IBAN kopyalandı" aria-label="IBAN kopyala" data-yazi="✓ Kopyalandı" id="iban"></button>
-    <button class="kopyala" style="left:27.467%;top:66.925%;width:45.135%;height:5.823%" data-metin="TR560001200000012345678901" data-mesaj="IBAN kopyalandı" aria-label="IBAN kopyala" data-yazi="✓ IBAN KOPYALANDI" id="buyuk"></button>
-  </main>
+
+<main class="screen">
+
+  <div class="heading-cover"></div>
+  <div class="button-cover"></div>
+  <div class="footer-cover"></div>
+
+  <section class="payment-card">
+
+    <div class="field">
+      <div class="field-head">
+        <div class="label">ALICI ADI</div>
+
+        <button class="copy-small"
+          data-copy="DELİL JEANS TEKSTİL">
+          ▢ <span>Kopyala</span>
+        </button>
+      </div>
+
+      <div class="value">
+        DELİL JEANS TEKSTİL
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <div class="label">IBAN NUMARASI</div>
+
+        <button class="copy-small"
+          data-copy="TR56 0001 2000 0001 2345 6789 01">
+          ▢ <span>Kopyala</span>
+        </button>
+      </div>
+
+      <div class="value">
+        TR56 0001 2000 0001 2345 6789 01
+      </div>
+    </div>
+
+  </section>
+
+  <button class="copy-main"
+    data-copy="TR56 0001 2000 0001 2345 6789 01">
+    ▢ IBAN KOPYALA
+  </button>
+
+  <div class="toast" id="toast">
+    ✓ Kopyalandı!
+  </div>
+
+</main>
+
 <script>
-  function yedekKopyala(metin) {
-    var t = document.createElement("textarea");
-    t.value = metin;
-    document.body.appendChild(t);
-    t.select();
-    var tamam = document.execCommand("copy");
-    t.remove();
-    return tamam;
-  }
-  function goster(b, yazi, sinif) {
-    clearTimeout(b.zaman);
-    b.textContent = yazi;
-    b.className = "kopyala " + sinif;
-    b.zaman = setTimeout(function () {
-      b.textContent = "";
-      b.className = "kopyala";
-    }, 2000);
-  }
-  document.querySelectorAll(".kopyala").forEach(function (b) {
-    b.setAttribute("aria-live", "polite");
-    b.addEventListener("click", function () {
-      var metin = b.dataset.metin;
-      function oldu() { goster(b, b.dataset.yazi, "tamam"); }
-      function yedek() {
-        if (yedekKopyala(metin)) oldu();
-        else goster(b, "Kopyalanamadı", "hata");
-      }
-      if (navigator.clipboard) navigator.clipboard.writeText(metin).then(oldu, yedek);
-      else yedek();
-    });
+const toast = document.getElementById("toast");
+
+document.querySelectorAll("[data-copy]").forEach(button => {
+
+  button.addEventListener("click", async () => {
+
+    const text = button.dataset.copy;
+
+    try {
+      await navigator.clipboard.writeText(text);
+
+      const oldText = button.innerHTML;
+
+      button.innerHTML = "✓ Kopyalandı!";
+      button.classList.add("done");
+
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        button.innerHTML = oldText;
+        button.classList.remove("done");
+        toast.classList.remove("show");
+      }, 1800);
+
+    } catch (error) {
+      toast.innerText = "Kopyalama başarısız!";
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+        toast.innerText = "✓ Kopyalandı!";
+      }, 2000);
+    }
+
   });
+
+});
 </script>
+
 </body>
 </html>
